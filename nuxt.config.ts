@@ -15,6 +15,7 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
   css: ['~/assets/main.css'],
+  modules: ['@pinia/nuxt'],
 
   vite: {
     plugins: [

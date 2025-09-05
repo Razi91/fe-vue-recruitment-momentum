@@ -35,4 +35,24 @@ export interface FormattedMatch {
   awayScore: number;
   result: MatchResult;
   isHome: boolean;
-} 
+}
+
+export interface EditTeam {
+    id: number;
+    coach: string;
+    stadium: string;
+}
+
+export interface EditMatchResult {
+    id: number;
+    homeScore: number;
+    awayScore: number;
+}
+
+export interface CreateMatchResult {
+    date: string;
+    homeTeamId: number;
+    awayTeamId: number;
+    homeScore: number;
+    awayScore: number;
+}
