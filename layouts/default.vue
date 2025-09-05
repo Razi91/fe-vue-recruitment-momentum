@@ -2,7 +2,7 @@
 const store = useTeamsStore();
 
 function addMatchResult() {
-  store.editMatchId = 0
+  store.editMatchId = 0;
 }
 </script>
 
@@ -25,7 +25,9 @@ function addMatchResult() {
 
     <main class="container mx-auto grow px-4 py-8">
       <div v-if="store.isLoading" class="flex justify-center items-center py-20">
-        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        <div
+          class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"
+        ></div>
       </div>
       <slot v-else></slot>
     </main>
@@ -42,6 +44,4 @@ function addMatchResult() {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

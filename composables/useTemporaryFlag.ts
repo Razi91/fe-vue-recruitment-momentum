@@ -1,7 +1,7 @@
 interface UseTemporaryFlag<T> {
-    initial?: T,
-    onTriggered?: T,
-    timeout: number,
+  initial?: T;
+  onTriggered?: T;
+  timeout: number;
 }
 
 /**
@@ -16,15 +16,15 @@ interface UseTemporaryFlag<T> {
  * @return {Function} return.trigger - Function to trigger the flag to its temporary state.
  */
 export function useTemporaryFlag<T = boolean>(params: UseTemporaryFlag<T>) {
-    const state = ref(params.initial ?? false)
+  const state = ref(params.initial ?? false);
 
-    function trigger() {
-        state.value = params.onTriggered ?? true
-        setTimeout(() => state.value = params.initial ?? false, params.timeout)
-    }
+  function trigger() {
+    state.value = params.onTriggered ?? true;
+    setTimeout(() => (state.value = params.initial ?? false), params.timeout);
+  }
 
-    return {
-        state: readonly(state),
-        trigger,
-    }
+  return {
+    state: readonly(state),
+    trigger,
+  };
 }

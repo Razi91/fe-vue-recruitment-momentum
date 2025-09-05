@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type {FormattedMatch, Team} from "~/types";
-import {computed} from "vue";
+import type { FormattedMatch, Team } from "~/types";
+import { computed } from "vue";
 
-const {favoriteTeam} = defineProps<{
+const { favoriteTeam } = defineProps<{
   favoriteTeam: Team;
-}>()
+}>();
 
 const router = useRouter();
 const store = useTeamsStore();
@@ -32,8 +32,8 @@ function selectTeam(team: Team) {
             <span class="mr-2">⭐</span> {{ favoriteTeam.name }} - Recent Form
           </h2>
           <button
-              @click="selectTeam(favoriteTeam)"
-              class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 text-sm font-medium"
+            class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 text-sm font-medium"
+            @click="selectTeam(favoriteTeam)"
           >
             View Full Details
           </button>
@@ -41,26 +41,32 @@ function selectTeam(team: Team) {
       </div>
 
       <div class="p-6">
-        <div v-if="favoriteTeamRecentMatches.length === 0" class="text-center py-4 text-gray-500 dark:text-gray-400">
+        <div
+          v-if="favoriteTeamRecentMatches.length === 0"
+          class="text-center py-4 text-gray-500 dark:text-gray-400"
+        >
           No recent matches available
         </div>
         <div v-else>
           <!-- Recent Form Display -->
           <div class="mt-2">
             <div class="flex space-x-3">
-              <MatchResultsDots :match-results="favoriteTeamRecentMatches.map(match => match.result)" size="lg"/>
+              <MatchResultsDots
+                :match-results="favoriteTeamRecentMatches.map((match) => match.result)"
+                size="lg"
+              />
             </div>
-            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Most recent match on the right</p>
+            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+              Most recent match on the right
+            </p>
           </div>
 
           <!-- Recent Matches Table -->
-          <MatchResultTable class="mt-6" :matches="favoriteTeamRecentMatches"/>
+          <MatchResultTable class="mt-6" :matches="favoriteTeamRecentMatches" />
         </div>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

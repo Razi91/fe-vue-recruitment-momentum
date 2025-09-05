@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import {SortDirection, SortField} from "~/types/enums";
-import type {Team} from "~/types";
-import {computed, onMounted} from "vue";
-import {useTeamsStore} from "~/stores/teamsStore";
+import { SortDirection, SortField } from "~/types/enums";
+import type { Team } from "~/types";
+import { computed, onMounted } from "vue";
+import { useTeamsStore } from "~/stores/teamsStore";
 import TableHeaderCell from "~/components/TableHeaderCell.vue";
 
 const router = useRouter();
@@ -13,13 +13,13 @@ const sortDirection = ref(SortDirection.Asc);
 // Update the selectTeam function to use the new function
 const selectTeam = (team: Team) => {
   router.push(`/${team.id}`);
-}
-
+};
 
 function toggleSortDirection(field: SortField) {
   if (sortBy.value === field) {
     // Toggle direction if clicking the same field
-    sortDirection.value = sortDirection.value === SortDirection.Asc ? SortDirection.Desc : SortDirection.Asc;
+    sortDirection.value =
+      sortDirection.value === SortDirection.Asc ? SortDirection.Desc : SortDirection.Asc;
   } else {
     // Set new field and reset direction to ascending
     sortBy.value = field;
@@ -28,7 +28,7 @@ function toggleSortDirection(field: SortField) {
 }
 
 const filteredAndSortedTeams = computed<Team[]>(() => {
-  let filtered = store.teams;
+  const filtered = store.teams;
   const sortByKey = sortBy.value;
   // Then sort the filtered results
   return [...filtered].sort((a, b) => {
@@ -53,122 +53,125 @@ const filteredAndSortedTeams = computed<Team[]>(() => {
     }
     // Reverse for descending order
     return sortDirection.value === SortDirection.Asc ? comparison : -comparison;
-  })
-})
+  });
+});
 
 onMounted(() => {
   store.init();
 });
-
 </script>
 
 <template>
-  <div v-if="!store.isLoading" class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden mb-8">
+  <div
+    v-if="!store.isLoading"
+    class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden mb-8"
+  >
     <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
       <thead class="bg-gray-50 dark:bg-gray-700">
-      <tr>
-        <TableHeaderCell
+        <tr>
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.Position"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="Pos"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.Name"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="Team"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.Points"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="Points"
-        />
-        <TableHeaderCell
-            :sort-by="sortBy"
-            :sort-direction="sortDirection"
-            content="Played"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell :sort-by="sortBy" :sort-direction="sortDirection" content="Played" />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.Wins"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="W"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.Draws"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="D"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.Losses"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="L"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.GoalsFor"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="GF"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-key="SortField.GoalsAgainst"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="DA"
-        />
-        <TableHeaderCell
+            @set-sort-field="toggleSortDirection"
+          />
+          <TableHeaderCell
             :sort-by="sortBy"
             :sort-direction="sortDirection"
-            @set-sort-field="toggleSortDirection"
             content="Form"
-        />
-      </tr>
+            @set-sort-field="toggleSortDirection"
+          />
+        </tr>
       </thead>
       <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-      <tr
+        <tr
           v-for="team in filteredAndSortedTeams"
           :key="team.id"
-          @click="selectTeam(team)"
           class="hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors"
-          :class="{ 'bg-blue-50 dark:bg-blue-900/20': store.favoriteTeamId === team.id }"
-      >
-        <TableCell>{{ team.position }}</TableCell>
-        <td class="px-6 py-4 whitespace-nowrap">
-          <div class="flex items-center">
-            <div class="text-sm font-medium text-gray-900 dark:text-white">{{ team.name }}</div>
-            <FavoriteStar
+          :class="{
+            'bg-blue-50 dark:bg-blue-900/20': store.favoriteTeamId === team.id,
+          }"
+          @click="selectTeam(team)"
+        >
+          <TableCell>{{ team.position }}</TableCell>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="flex items-center">
+              <div class="text-sm font-medium text-gray-900 dark:text-white">
+                {{ team.name }}
+              </div>
+              <FavoriteStar
                 :is-favorite="store.favoriteTeamId === team.id"
                 @click.stop="store.toggleFavoriteTeam(team)"
-            />
-          </div>
-        </td>
-        <TableCell>{{ team.points }}</TableCell>
-        <TableCell>{{ gamesPlayed(team) }}</TableCell>
-        <TableCell>{{ team.wins }}</TableCell>
-        <TableCell>{{ team.draws }}</TableCell>
-        <TableCell>{{ team.losses }}</TableCell>
-        <TableCell>{{ team.goalsFor }}</TableCell>
-        <TableCell>{{ team.goalsAgainst }}</TableCell>
-        <td class="px-6 py-4 whitespace-nowrap">
-          <div class="flex space-x-1">
-            <MatchResultsDots :match-results="team.recentForm"/>
-          </div>
-        </td>
-      </tr>
+              />
+            </div>
+          </td>
+          <TableCell>{{ team.points }}</TableCell>
+          <TableCell>{{ gamesPlayed(team) }}</TableCell>
+          <TableCell>{{ team.wins }}</TableCell>
+          <TableCell>{{ team.draws }}</TableCell>
+          <TableCell>{{ team.losses }}</TableCell>
+          <TableCell>{{ team.goalsFor }}</TableCell>
+          <TableCell>{{ team.goalsAgainst }}</TableCell>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="flex space-x-1">
+              <MatchResultsDots :match-results="team.recentForm" />
+            </div>
+          </td>
+        </tr>
       </tbody>
     </table>
   </div>
-  <FavoriteTeamInfo v-if="store.favoriteTeam" :favorite-team="store.favoriteTeam"/>
+  <!-- eslint-disable-next-line vue/no-multiple-template-root -->
+  <FavoriteTeamInfo v-if="store.favoriteTeam" :favorite-team="store.favoriteTeam" />
 </template>

@@ -78,3 +78,8 @@ The current approach makes it hard to maintain the style, especially with hardco
   synchronous code, so it won't be ever shown.
 
   It would be a better idea to store the amount of tasks that are being processed to decide whether to show the spinner or not.
+
+* Moving modals to "global scope" made it easier to use, but the notification about updating data was locally in details view only
+    
+    I used pinia store to keep the information about that, but with more time I would build around it event bus to notify
+    about such events. It's more clean and leaves room for further improvements.

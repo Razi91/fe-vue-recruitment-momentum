@@ -1,4 +1,4 @@
-import { MatchResult } from './enums';
+import type { MatchResult } from "./enums";
 
 export interface Team {
   id: number;
@@ -38,21 +38,21 @@ export interface FormattedMatch {
 }
 
 export interface EditTeam {
-    id: number;
-    coach: string;
-    stadium: string;
+  id: number;
+  coach: string;
+  stadium: string;
 }
 
 export interface EditMatchResult {
-    id: number;
-    homeScore: number;
-    awayScore: number;
+  id: number;
+  homeScore: number;
+  awayScore: number;
 }
 
 export interface CreateMatchResult {
-    date: string;
-    homeTeamId: number;
-    awayTeamId: number;
-    homeScore: number;
-    awayScore: number;
+  date: string;
+  homeTeamId: number;
+  awayTeamId: number;
+  homeScore: number;
+  awayScore: number;
 }
